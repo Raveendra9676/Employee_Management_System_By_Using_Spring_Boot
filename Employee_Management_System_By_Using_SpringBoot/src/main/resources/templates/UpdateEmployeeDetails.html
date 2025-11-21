@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>UpdateDetails</title>
+
+<link rel="stylesheet" href="css/UpdateEmpoyeeDetails.css">
+</head>
+<body>
+<div>
+<h1>Update Employee Details</h1>
+
+
+
+<form action="updateEmployeeDetails"  >
+
+<input placeholder="Enter Employee id" th:value="${empdetails.empid}" name="empid" hidden="true">
+<input placeholder="Enter Employee Name" th:value="${empdetails.empname}" name="empname">
+<br>
+
+<input placeholder="Enter Employee EmailId" th:value="${empdetails.emailid}" name="emailid"><br>
+
+<input placeholder="Enter Employee Mobile Number" th:value="${empdetails.mobilenumber}" name="mobilenumber"><br>
+
+<input placeholder="Enter Employee Salary" th:value="${empdetails.empsalary}" name="empsalary"><br>
+
+<input placeholder="Enter Employee department number" th:value="${empdetails.deptno}" name="deptno"><br>
+
+<input placeholder="Enter Employee Gender" th:value="${empdetails.gender}" name="gender" ><br>
+
+<input placeholder="Enter Employee Address" th:value="${empdetails.address}" name="address"><br>
+<input type="submit",value="submit">
+</form>
+</div>
+</body>
+</html>
+
+
+
+

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>All Employee Details</title>
+<link rel="stylesheet" href="css/DisplayAllEmployeeDetails.css">
+</head>
+
+<body>
+
+<!-- Night Sky Background -->
+<div class="night-sky">
+    <div class="moon"></div>
+    <div class="stars"></div>
+</div>
+
+<div class="content">
+
+    <h1 class="title">All Employee Details</h1>
+
+    <div class="search-area">
+        <form action="filterBy" class="search-form">
+            <input placeholder="Enter name or EmailId or Gender or Address" 
+                   name="filterdata" class="search-input">
+            <input type="submit" value="Search" class="search-btn">
+        </form>
+    </div>
+
+    <div class="table-container">
+        <table>
+            <tr>
+                <th>Employee Id</th>
+                <th>Employee Name</th>
+                <th>Employee Email</th>
+                <th>Employee Dept No</th>
+                <th>Salary</th>
+                <th>Mobile</th>
+                <th>Gender</th>
+                <th>Address</th>
+                <th colspan="2">Actions</th>
+            </tr>
+
+            <tr th:each="emp:${employees}">
+                <td th:text="${emp.empid}"></td>
+                <td th:text="${emp.empname}"></td>
+                <td th:text="${emp.emailid}"></td>
+                <td th:text="${emp.deptno}"></td>
+                <td th:text="${emp.empsalary}"></td>
+                <td th:text="${emp.mobilenumber}"></td>
+                <td th:text="${emp.gender}"></td>
+                <td th:text="${emp.address}"></td>
+
+                <td>
+                    <form action="updateById">
+                        <input type="hidden" th:value="${emp.empid}" name="empid">
+                        <input type="submit" value="Update" class="update-btn">
+                    </form>
+                </td>
+
+                <td>
+                    <form action="deletebyid">
+                        <input type="hidden" th:value="${emp.empid}" name="empid">
+                        <input type="submit" value="Delete" class="delete-btn">
+                    </form>
+                </td>
+            </tr>
+        </table>
+    </div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Registration Page</title>
+
+
+
+
+<link rel="stylesheet" href="/css/RegistartionPage.css">
+
+</head>
+<body>
+
+
+
+
+<div>
+        <h1>Employee Registration</h1>
+<form action="Registration" th:object="${employeeregistration}">
+<p th:text="${InvalidMsg!=null ?InvalidMsg['empname']:''}"></p>
+<input placeholder="Enter Employee Name" th:field="*{empname}">
+<br>
+<p th:text="${InvalidMsg!=null ?InvalidMsg['emailid']:''}"></p>
+<input placeholder="Enter Employee EmailId" th:field="*{emailid}"><br>
+<p th:text="${InvalidMsg!=null ?InvalidMsg['mobilenumber']:''}"></p>
+<input placeholder="Enter Employee Mobile Number" th:field="*{mobilenumber}"><br>
+<p th:text="${InvalidMsg!=null ?InvalidMsg['empsalary']:''}"></p>
+<input placeholder="Enter Employee Salary" th:field="*{empsalary}"><br>
+<p th:text="${InvalidMsg!=null ?InvalidMsg['deptno']:''}"></p>
+<input placeholder="Enter Employee department number" th:field="*{deptno}"><br>
+<p th:text="${InvalidMsg!=null ?InvalidMsg['gender']:''}"></p>
+<input placeholder="Enter Employee Gender" th:field="*{gender}"><br>
+<p th:text="${InvalidMsg!=null ?InvalidMsg['address']:''}"></p>
+<input placeholder="Enter Employee Address" th:field="*{address}"><br>
+<input type="submit",value="submit">
+</form>
+</div>
+</body>
+</html>
